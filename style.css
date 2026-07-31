@@ -8,24 +8,13 @@
 ------------------------------------------------------------------ */
 
 :root {
-  --bg: #e9e6dc;
-  --fg: #23211c;
-  --muted: #6b675c;
-  --line: #c9c5b6;
+  --bg: #ffffff;       /* white background */
+  --fg: #000000;       /* black text */
+  --muted: #666666;
+  --line: #e2e2e2;
   --accent: #5c6248;   /* muted olive */
-  --card: #f1efe7;
+  --card: #ffffff;
   --maxw: 900px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1c1b17;
-    --fg: #e7e4d8;
-    --muted: #9a968a;
-    --line: #3a382f;
-    --accent: #a9b088;
-    --card: #232219;
-  }
 }
 
 * { box-sizing: border-box; }
