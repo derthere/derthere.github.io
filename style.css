@@ -1,0 +1,131 @@
+/* ------------------------------------------------------------------
+   Low-impact portfolio — Sibel Deren Güler
+   Design goals (inspired by the Organic Basics Low Impact site):
+   - System fonts only (no web-font downloads)
+   - Minimal CSS, no JavaScript, no frameworks
+   - Muted palette, light + dark aware
+   - Small page weight; images are lazy-loaded when added
+------------------------------------------------------------------ */
+
+:root {
+  --bg: #e9e6dc;
+  --fg: #23211c;
+  --muted: #6b675c;
+  --line: #c9c5b6;
+  --accent: #5c6248;   /* muted olive */
+  --card: #f1efe7;
+  --maxw: 900px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1b17;
+    --fg: #e7e4d8;
+    --muted: #9a968a;
+    --line: #3a382f;
+    --accent: #a9b088;
+    --card: #232219;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+a:hover { border-color: var(--accent); color: var(--accent); }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+/* ---------- Header / nav ---------- */
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 1.5rem 0 1.25rem;
+}
+.site-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 0;
+}
+.site-title:hover { color: var(--fg); }
+.tagline { color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
+
+nav { margin-top: 1rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+nav a {
+  border: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-bottom: 2px;
+}
+nav a:hover, nav a[aria-current="page"] {
+  color: var(--fg);
+  border-bottom: 1px solid var(--accent);
+}
+
+/* ---------- Sections ---------- */
+main { padding: 2.5rem 0 3rem; }
+h1 { font-size: 1.6rem; font-weight: 600; margin: 0 0 1.5rem; }
+h2 { font-size: 1.15rem; font-weight: 600; margin: 2rem 0 0.5rem; }
+.lead { color: var(--muted); max-width: 60ch; margin-bottom: 2rem; }
+
+/* ---------- Project grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.project {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.project .thumb {
+  aspect-ratio: 4 / 3;
+  background:
+    repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+.project img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project .body { padding: 0.9rem 1rem 1.1rem; }
+.project h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.project .year { color: var(--muted); font-size: 0.85rem; }
+.project p { margin: 0.5rem 0 0; font-size: 0.92rem; color: var(--fg); }
+.project .meta { color: var(--muted); font-size: 0.8rem; margin-top: 0.6rem; }
+
+/* ---------- Prose (bio / teaching) ---------- */
+.prose { max-width: 65ch; }
+.prose p { margin: 0 0 1.1rem; }
+.prose ul { padding-left: 1.2rem; }
+.prose li { margin-bottom: 0.4rem; }
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+footer a { border: 0; text-decoration: underline; text-underline-offset: 2px; }
+.impact { margin-top: 0.5rem; }
