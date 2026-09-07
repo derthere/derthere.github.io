@@ -1,20 +1,21 @@
 /* ------------------------------------------------------------------
    Low-impact portfolio — Sibel Deren Güler
-   Design goals (inspired by the Organic Basics Low Impact site):
-   - System fonts only (no web-font downloads)
+   Direction: monospace on chartreuse
+   - System monospace only (no web-font downloads)
+   - Chartreuse background, near-black ink
    - Minimal CSS, no JavaScript, no frameworks
-   - Muted palette, light + dark aware
    - Small page weight; images are lazy-loaded when added
 ------------------------------------------------------------------ */
 
 :root {
-  --bg: #ffffff;       /* white background */
-  --fg: #000000;       /* black text */
-  --muted: #666666;
-  --line: #e2e2e2;
-  --accent: #5c6248;   /* muted olive */
-  --card: #ffffff;
-  --maxw: 900px;
+  --bg: #d9e04e;       /* chartreuse */
+  --fg: #14140f;       /* near-black ink */
+  --muted: #4d4f33;    /* darker olive-gray */
+  --line: #b9c03f;     /* hairline on chartreuse */
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco,
+    "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", Consolas, monospace;
+  --maxw: 1400px;
+  --measure: 30ch;
 }
 
 * { box-sizing: border-box; }
@@ -25,96 +26,158 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  line-height: 1.6;
-  font-size: 17px;
+  font-family: var(--mono);
+  line-height: 1.5;
+  font-size: 18px;
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
-a:hover { border-color: var(--accent); color: var(--accent); }
+a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
 
-.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 2.5rem; }
 
 /* ---------- Header / nav ---------- */
 header {
-  border-bottom: 1px solid var(--line);
-  padding: 1.5rem 0 1.25rem;
+  padding: 2.5rem 0 0;
+}
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
 }
 .site-title {
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  border: 0;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  line-height: 1.1;
 }
-.site-title:hover { color: var(--fg); }
-.tagline { color: var(--muted); font-size: 0.9rem; margin-top: 0.15rem; }
+.site-title:hover { text-decoration: none; }
 
-nav { margin-top: 1rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+nav { display: flex; gap: 1.5rem; padding-top: 0.6rem; }
 nav a {
-  border: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.8rem;
-  color: var(--muted);
-  padding-bottom: 2px;
-}
-nav a:hover, nav a[aria-current="page"] {
+  font-size: 0.95rem;
   color: var(--fg);
-  border-bottom: 1px solid var(--accent);
+  text-decoration: none;
 }
+nav a:hover, nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 
-/* ---------- Sections ---------- */
-main { padding: 2.5rem 0 3rem; }
-h1 { font-size: 1.6rem; font-weight: 600; margin: 0 0 1.5rem; }
-h2 { font-size: 1.15rem; font-weight: 600; margin: 2rem 0 0.5rem; }
-.lead { color: var(--muted); max-width: 60ch; margin-bottom: 2rem; }
+/* ---------- Intro / about ---------- */
+.intro {
+  max-width: 60ch;
+  padding: clamp(1.25rem, 3vw, 2.25rem) 0 clamp(2rem, 6vw, 4rem);
+}
+.intro p {
+  font-size: clamp(1.05rem, 1.9vw, 1.35rem);
+  line-height: 1.5;
+  margin: 0;
+}
+.intro .scroll { white-space: nowrap; }
+
+/* ---------- Generic page headings ---------- */
+main { padding: 0 0 4rem; }
+h1 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; margin: 3rem 0 1.5rem; }
+h2 { font-size: 1.2rem; font-weight: 700; margin: 2.5rem 0 0.6rem; }
+.lead { max-width: 60ch; margin-bottom: 2rem; }
 
 /* ---------- Project grid ---------- */
+.work { padding-top: 1rem; }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-auto-flow: dense;
+  gap: 3rem 2.5rem;
 }
-.project {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+.project { display: flex; flex-direction: column; }
+
+/* Feature tiles: span two columns with a wider, banner-like image */
+.project.wide { grid-column: span 2; }
+.project.wide .thumb { aspect-ratio: 16 / 9; }
+@media (max-width: 680px) {
+  .project.wide { grid-column: span 1; }
+  .project.wide .thumb { aspect-ratio: 4 / 3; }
 }
 .project .thumb {
+  position: relative;
   aspect-ratio: 4 / 3;
   background:
     repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 12px);
+  border: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--muted);
   font-size: 0.8rem;
-  letter-spacing: 0.05em;
+  overflow: hidden;
 }
-.project img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.project .body { padding: 0.9rem 1rem 1.1rem; }
-.project h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-.project .year { color: var(--muted); font-size: 0.85rem; }
-.project p { margin: 0.5rem 0 0; font-size: 0.92rem; color: var(--fg); }
-.project .meta { color: var(--muted); font-size: 0.8rem; margin-top: 0.6rem; }
+.project img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.project .thumb.loaded img { display: block; }
+.project .thumb.loaded { border-color: var(--line); }
 
-/* ---------- Prose (bio / teaching) ---------- */
+/* Click-to-load (low-impact: image downloads only on request) */
+.load-btn {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.load-btn:hover { background: var(--fg); color: var(--bg); }
+.load-btn .wt { color: var(--muted); margin-left: 0.35rem; }
+.load-btn:hover .wt { color: var(--bg); }
+.thumb.loading .load-btn { opacity: 0.55; pointer-events: none; }
+.thumb.loaded .load-btn { display: none; }
+.project .body { padding: 0.9rem 0 0; }
+.project h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.project .year { color: var(--muted); font-size: 0.9rem; margin-top: 0.1rem; }
+.project p { margin: 0.55rem 0 0; font-size: 0.95rem; }
+
+/* ---------- Course grid (teaching) ---------- */
+.section-head {
+  margin: 2.75rem 0 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.courses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 4rem;
+  margin: 1.25rem 0 0.5rem;
+}
+.course { margin: 0; }
+.course h3 { margin: 0 0 0.4rem; font-size: 1.05rem; font-weight: 700; }
+.course .crn { color: var(--muted); font-weight: 400; font-size: 0.85rem; margin-left: 0.4rem; white-space: nowrap; }
+.course p { margin: 0; font-size: 0.95rem; }
+@media (max-width: 680px) { .courses { grid-template-columns: 1fr; } }
+
+/* ---------- Prose (teaching) ---------- */
 .prose { max-width: 65ch; }
-.prose p { margin: 0 0 1.1rem; }
-.prose ul { padding-left: 1.2rem; }
-.prose li { margin-bottom: 0.4rem; }
+.prose p { margin: 0 0 1.15rem; }
+.prose ul { padding-left: 1.2rem; list-style: none; }
+.prose li { margin-bottom: 0.6rem; position: relative; }
+.prose li::before { content: "—"; position: absolute; left: -1.4rem; color: var(--muted); }
 
 /* ---------- Footer ---------- */
 footer {
   border-top: 1px solid var(--line);
-  padding: 1.5rem 0 2.5rem;
+  margin-top: 4rem;
+  padding: 1.75rem 0 2.5rem;
   color: var(--muted);
   font-size: 0.85rem;
 }
-footer a { border: 0; text-decoration: underline; text-underline-offset: 2px; }
-.impact { margin-top: 0.5rem; }
+footer a { color: var(--muted); }
+.impact { margin-top: 0.5rem; max-width: 60ch; }
